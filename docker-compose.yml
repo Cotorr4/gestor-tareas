@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: gestor-tareas-backend
+    restart: unless-stopped
+    ports:
+      - "8006:80"
+    networks:
+      - bitnergia-network
+    environment:
+      - DB_HOST=mysql-miniapps
+      - DB_USER=root
+      - DB_PASSWORD=miniapps2025
+      - DB_NAME=gestor_tareas_db
+
+networks:
+  bitnergia-network:
+    external: true
